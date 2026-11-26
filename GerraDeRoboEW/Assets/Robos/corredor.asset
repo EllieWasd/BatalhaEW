@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c7631065c06f5444be955c5e5735591, type: 3}
-  m_Name: god
+  m_Name: corredor
   m_EditorClassIdentifier: Assembly-CSharp::RoboData
-  nomeRobo: god
+  nomeRobo: corredor
   modelo: {fileID: 1804703078109025515, guid: 332df604d1fc7fd46ae4013ce9b4a5d6, type: 3}
-  corPrimaria: {r: 0.2236116, g: 0.5178424, b: 0.7075472, a: 1}
-  corSecundaria: {r: 0.6860288, g: 0.4009434, b: 1, a: 1}
-  escala: 0.9
-  velocidadeInicial: 7
-  aceleracao: 26
-  massa: 0.9
-  forcaEmpurrao: 10
-  alcanceEmpurrao: 2.4
-  tempoRecarga: 1.2
+  corPrimaria: {r: 1, g: 0.9406497, b: 0.3820755, a: 1}
+  corSecundaria: {r: 1, g: 0.88847303, b: 0.8349056, a: 1}
+  escala: 0.8
+  velocidadeInicial: 8
+  aceleracao: 30
+  massa: 0.7
+  forcaEmpurrao: 8
+  alcanceEmpurrao: 2.2
+  tempoRecarga: 1.5

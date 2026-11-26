@@ -3,7 +3,7 @@ using UnityEngine;
 public class SpawnerMoedas : MonoBehaviour
 {
     public GameObject prefabMoeda;
-    public Renderer chao;               // arraste o Plane aqui
+    public Renderer chao;
     public int maxMoedas = 6;
     public Vector2 intervaloEntreSpawns = new Vector2(2f, 4f);
 
@@ -21,12 +21,12 @@ public class SpawnerMoedas : MonoBehaviour
         if (GameObject.FindGameObjectsWithTag("Moeda").Length >= maxMoedas) return;
 
         Bounds b = chao.bounds;
-        float y = b.max.y + 0.5f;
         Vector3 pos = new Vector3(
             Random.Range(b.min.x + 1f, b.max.x - 1f),
-            y,
+            b.max.y + 0.5f,
             Random.Range(b.min.z + 1f, b.max.z - 1f));
 
-        Instantiate(prefabMoeda, pos, Quaternion.identity);
+        // Usa a rotação do próprio prefab, em vez de forçar rotação zero
+        Instantiate(prefabMoeda, pos, prefabMoeda.transform.rotation);
     }
 }

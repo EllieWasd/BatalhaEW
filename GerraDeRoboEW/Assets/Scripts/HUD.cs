@@ -12,7 +12,7 @@ public class HUD : MonoBehaviour
     {
         var gm = GameManager.Instancia;
 
-        // OBSERVER: a HUD se inscreve nos eventos e reage a eles
+       
         gm.PlacarMudou += AtualizarPlacar;
         gm.Robo1.RecargaMudou += (r, v) => barraP1.value = v;
         gm.Robo2.RecargaMudou += (r, v) => barraP2.value = v;
@@ -24,5 +24,5 @@ public class HUD : MonoBehaviour
         moedasP2.text = "Moedas: 0";
     }
 
-    void AtualizarPlacar(int p1, int p2) => placar.text = $"Rounds:  {p1}  x  {p2}";
+    void AtualizarPlacar(int p1, int p2) => placar.text = $" P1: {p1}  x  P2: {p2}";
 }

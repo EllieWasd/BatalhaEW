@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c7631065c06f5444be955c5e5735591, type: 3}
-  m_Name: Ligeiro
+  m_Name: "Bra\xE7\xE3o"
   m_EditorClassIdentifier: Assembly-CSharp::RoboData
-  nomeRobo: Ligeiro
+  nomeRobo: "Bra\xE7\xE3o "
   modelo: {fileID: 1804703078109025515, guid: 332df604d1fc7fd46ae4013ce9b4a5d6, type: 3}
-  corPrimaria: {r: 1, g: 0.9406497, b: 0.3820755, a: 1}
-  corSecundaria: {r: 1, g: 0.88847303, b: 0.8349056, a: 1}
-  escala: 0.8
-  velocidadeInicial: 8
-  aceleracao: 30
-  massa: 0.7
-  forcaEmpurrao: 8
-  alcanceEmpurrao: 2.2
-  tempoRecarga: 1.5
+  corPrimaria: {r: 0.3897486, g: 0.9811321, b: 0.36561054, a: 1}
+  corSecundaria: {r: 0.9716981, g: 0.8633482, b: 0.34376112, a: 1}
+  escala: 1.1
+  velocidadeInicial: 5.5
+  aceleracao: 22
+  massa: 1.3
+  forcaEmpurrao: 14
+  alcanceEmpurrao: 3
+  tempoRecarga: 2.2

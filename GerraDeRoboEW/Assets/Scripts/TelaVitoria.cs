@@ -9,6 +9,10 @@ public class TelaVitoria : MonoBehaviour
 
     void Start()
     {
+        // Libera o mouse, que pode ter sido escondido durante a partida
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         var sessao = SessaoJogo.Instancia;
         textoTitulo.text = $"Jogador {sessao.vencedor} venceu!";
         RoboData robo = sessao.vencedor == 1 ? sessao.robo1 : sessao.robo2;

@@ -5,21 +5,21 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class RobotController : MonoBehaviour
 {
-
-    public event Action<RobotController, float> RecargaMudou;  // 0 a 1
+    public event Action<RobotController, float> RecargaMudou;
     public event Action<RobotController, int> MoedasMudaram;
     public event Action<RobotController> CaiuDoCenario;
 
-    public RoboData dados;   // campo que recebe um asset RoboData
+    public RoboData dados;
 
     RobotController inimigo;
     Rigidbody rb;
+    Animator anim;
     InputAction andar, acao;
     int moedas;
     float tempoDesdeUso;
     bool caiu;
 
-    float MultiplicadorMoedas => 1f + moedas * 0.05f;  // mais moedas = mais rápido e mais força
+    float MultiplicadorMoedas => 1f + moedas * 0.09f;
 
     void Awake() => rb = GetComponent<Rigidbody>();
 
@@ -28,23 +28,38 @@ public class RobotController : MonoBehaviour
         dados = novoDado;
         inimigo = oponente;
 
-       if (dados.modelo != null)
-      {
-      GameObject modelo = Instantiate(dados.modelo, transform);
-      modelo.transform.localPosition = Vector3.zero;
-       modelo.transform.localRotation = Quaternion.identity;
-      }
+        if (dados.modelo != null)
+        {
+            GameObject modelo = Instantiate(dados.modelo, transform);
+            modelo.transform.localPosition = Vector3.zero;
+            modelo.transform.localRotation = Quaternion.identity;
+            LimparModelo(modelo);
+
+            anim = modelo.GetComponentInChildren<Animator>();
+            if (anim != null) anim.applyRootMotion = false;
+
+            foreach (var r in modelo.GetComponentsInChildren<Renderer>())
+                r.material.SetColor("_BaseColor", cor);
+        }
+
         transform.localScale = Vector3.one * dados.escala;
         rb.mass = dados.massa;
-
-        foreach (var r in GetComponentsInChildren<Renderer>())
-            r.material.SetColor("_BaseColor", cor); // _BaseColor funciona no URP
 
         andar = mapa.FindAction("Andar");
         acao = mapa.FindAction("Acao");
         acao.performed += OnAcao;
 
-        tempoDesdeUso = dados.tempoRecarga; // começa pronto
+        tempoDesdeUso = dados.tempoRecarga;
+    }
+
+    // Mantém a parte visual e a animação. Remove câmeras, scripts e física do template.
+    void LimparModelo(GameObject modelo)
+    {
+        foreach (var c in modelo.GetComponentsInChildren<Component>(true))
+        {
+            if (c is Transform || c is Renderer || c is MeshFilter || c is Animator) continue;
+            Destroy(c);
+        }
     }
 
     void OnDestroy()
@@ -89,27 +104,28 @@ public class RobotController : MonoBehaviour
 
         if (velPlano.magnitude < velocidadeMax)
             rb.AddForce(direcao.normalized * dados.aceleracao * MultiplicadorMoedas, ForceMode.Acceleration);
+
+        if (anim != null) anim.SetFloat("Speed", velPlano.magnitude);
     }
 
     void TentarEmpurrar()
     {
-        if (caiu || inimigo == null || tempoDesdeUso < dados.tempoRecarga) return;
+        if (caiu || inimigo == null || dados == null) return;
+        if (tempoDesdeUso < dados.tempoRecarga) return;
+
+        tempoDesdeUso = 0f; // a barra esvazia sempre que a força é usada
 
         Vector3 diferenca = inimigo.transform.position - transform.position;
         diferenca.y = 0f;
         float distancia = diferenca.magnitude;
 
-        if (distancia > dados.alcanceEmpurrao) return; // longe demais, não gasta a recarga
+        if (distancia > dados.alcanceEmpurrao) return; // errou: a barra já esvaziou
 
-        // quanto mais perto, mais forte (de 30% a 100% da força)
         float perto = 1f - distancia / dados.alcanceEmpurrao;
         float forca = dados.forcaEmpurrao * Mathf.Lerp(0.3f, 1f, perto) * MultiplicadorMoedas;
 
-        // para frente (direção do robô) e para cima, formando um arco
         Vector3 direcao = (transform.forward + Vector3.up * 0.8f).normalized;
         inimigo.Empurrado(direcao * forca);
-
-        tempoDesdeUso = 0f;
     }
 
     public void Empurrado(Vector3 impulso) => rb.AddForce(impulso, ForceMode.Impulse);

@@ -5,7 +5,7 @@ using TMPro;
 
 public class TelaSelecao : MonoBehaviour
 {
-    public RoboData[] robos;             // arraste os 5 RoboData
+    public RoboData[] robos;
     public InputActionAsset controles;
     public TMP_Text textoP1, textoP2;
 
@@ -15,15 +15,30 @@ public class TelaSelecao : MonoBehaviour
     InputActionMap[] mapas;
     bool iniciando;
 
+    System.Action<InputAction.CallbackContext> h1, h2;
+
     void Start()
     {
+        // Mostra o mouse, que pode ter sido escondido durante a partida
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         controles.Enable();
         mapas = new[] { controles.FindActionMap("Jogador1"), controles.FindActionMap("Jogador2") };
 
-        mapas[0].FindAction("Acao").performed += _ => Confirmar(0);
-        mapas[1].FindAction("Acao").performed += _ => Confirmar(1);
+        h1 = _ => Confirmar(0);
+        h2 = _ => Confirmar(1);
+        mapas[0].FindAction("Acao").performed += h1;
+        mapas[1].FindAction("Acao").performed += h2;
 
         Atualizar();
+    }
+
+    void OnDestroy()
+    {
+        if (mapas == null) return;
+        mapas[0].FindAction("Acao").performed -= h1;
+        mapas[1].FindAction("Acao").performed -= h2;
     }
 
     void Update()
@@ -64,8 +79,6 @@ public class TelaSelecao : MonoBehaviour
         sessao.robo1 = robos[indice[0]];
         sessao.robo2 = robos[indice[1]];
         sessao.cor1 = sessao.robo1.corPrimaria;
-
-        // se for o mesmo robô, o Jogador 2 recebe a cor secundária
         sessao.cor2 = indice[0] == indice[1] ? sessao.robo2.corSecundaria : sessao.robo2.corPrimaria;
 
         SceneManager.LoadScene("Gameplay");
