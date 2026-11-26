@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c7631065c06f5444be955c5e5735591, type: 3}
+  m_Name: normal
+  m_EditorClassIdentifier: Assembly-CSharp::RoboData
+  nomeRobo: normal
+  modelo: {fileID: 1804703078109025515, guid: 332df604d1fc7fd46ae4013ce9b4a5d6, type: 3}
+  corPrimaria: {r: 1, g: 0.7783019, b: 0.7783019, a: 1}
+  corSecundaria: {r: 1, g: 0.8254717, b: 0.93438256, a: 1}
+  escala: 1
+  velocidadeInicial: 6
+  aceleracao: 24
+  massa: 1
+  forcaEmpurrao: 12
+  alcanceEmpurrao: 2.5
+  tempoRecarga: 2
